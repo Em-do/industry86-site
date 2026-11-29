@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industry86: 86 the binders</title>
+<meta name="description" content="Checklists, shift notes and drink specs on every staff phone. You see who did what, and when. Free to try, no credit card.">
+<meta property="og:title" content="Industry86: 86 the binders">
+<meta property="og:description" content="Checklists, shift notes and drink specs on every staff phone. You see who did what, and when.">
+<meta name="theme-color" content="#17543D">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  /* Brand values from the Industry86 design system (Bottle & Copper). */
+  :root {
+    --bg: #E6ECE8; --card: #FFFFFF; --tint: #F1F5F2; --ink: #13392B; --sage: #55655E;
+    --line: #C9D4CE; --primary: #17543D; --on-primary: #FFFFFF; --copper: #A85A24;
+    --on-copper: #FFFFFF; --done: #17543D; --mark: #17543D; --track: #E1E8E4;
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 14px -8px rgba(0,0,0,.22);
+    --heading: "Bricolage Grotesque", Arial, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1814; --card: #16261F; --tint: #1B2E26; --ink: #E7EFEA; --sage: #9DB0A6;
+      --line: #2A3F35; --primary: #E8A06A; --on-primary: #0D1814; --copper: #E8A06A;
+      --on-copper: #0D1814; --done: #6FCF9B; --mark: #E7EFEA; --track: #26392F; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--body); }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--heading); font-weight: 800; line-height: 1.08; margin: 0; }
+  h1 { font-size: clamp(44px, 12vw, 76px); letter-spacing: -0.03em; }
+  h2 { font-size: clamp(30px, 7vw, 44px); letter-spacing: -0.02em; }
+  h3 { font-size: 22px; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  .muted { color: var(--sage); }
+
+  /* Top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+         backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .wordmark { display: inline-flex; align-items: flex-end; text-decoration: none; font-family: var(--heading);
+              font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: var(--mark); line-height: 1; }
+  .wordmark .i { position: relative; display: inline-block; width: 7px; height: 15px; margin-right: 2px;
+                 background: var(--mark); border-radius: 2px; }
+  .wordmark .i::before { content: ""; position: absolute; left: 50%; top: -15px; width: 13px; height: 13px;
+                 transform: translateX(-50%); border-radius: 50%; background: var(--copper)
+                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.8 10.5l3.2 3.2l6.1-6.3' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
+         border-radius: 12px; background: var(--primary); color: var(--on-primary); font: 700 17px var(--body);
+         text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn.small { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .fine { font-size: 14px; color: var(--sage); margin-top: 10px; }
+
+  /* Hero */
+  .hero { padding: 44px 0 56px; }
+  .hero .wrap { display: grid; gap: 40px; align-items: center; }
+  .hero .sub { font-size: 20px; margin: 18px 0 26px; max-width: 30ch; }
+  .tag { display: inline-block; font: 700 12px var(--body); letter-spacing: .08em; text-transform: uppercase;
+         color: var(--on-copper); background: var(--copper); border-radius: 99px; padding: 5px 11px; margin-bottom: 18px; }
+
+  /* Phone mockups (made-up demo data until real screenshots exist) */
+  .phone { width: 290px; max-width: 100%; margin: 0 auto; border-radius: 40px; padding: 10px;
+           background: #0F1D18; box-shadow: 0 24px 50px -24px rgba(0,0,0,.45); }
+  .screen { border-radius: 31px; background: var(--bg); overflow: hidden; padding: 18px 13px 14px; min-height: 500px;
+            font-size: 14px; line-height: 1.4; }
+  .scr-venue { font: 700 11px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--sage); }
+  .scr-title { font: 800 28px/1.1 var(--heading); letter-spacing: -0.02em; margin: 2px 0 12px; }
+  .c { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+       overflow: hidden; margin-bottom: 10px; }
+  .c-h { background: var(--tint); border-bottom: 1px solid var(--line); padding: 8px 12px; display: flex;
+         justify-content: space-between; align-items: center; font: 800 15px var(--heading); }
+  .c-b { padding: 10px 12px; }
+  .badge { font: 700 10px var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--copper);
+           color: var(--on-copper); padding: 3px 8px; border-radius: 99px; }
+  .count { font: 700 12px var(--body); color: var(--sage); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; margin: 6px 0 2px; }
+  .bar span { display: block; height: 100%; background: var(--copper); border-radius: 99px; }
+  .item { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: 0; }
+  .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--sage); margin-top: 1px; }
+  .tick.on { border: 0; background: var(--done)
+             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3l6-6.2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  @media (prefers-color-scheme: dark) {
+    .tick.on { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3l6-6.2' fill='none' stroke='%230D1814' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  }
+  .item b { font-weight: 500; display: block; }
+  .item small { color: var(--sage); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ack { display: block; text-align: center; margin-top: 10px; padding: 9px; border-radius: 10px;
+         background: var(--primary); color: var(--on-primary); font: 700 13px var(--body); }
+  .spec small { color: var(--sage); font-size: 12px; display: block; margin-bottom: 4px; }
+  .pill { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; font-size: 12px;
+          margin: 4px 4px 0 0; color: var(--sage); }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .lead { font-size: 19px; margin-top: 14px; max-width: 46ch; }
+  .problems { display: grid; gap: 14px; margin-top: 28px; }
+  .problem { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .problem h3 { font-size: 19px; margin-bottom: 6px; }
+  .feature { display: grid; gap: 30px; align-items: center; }
+  .feature + .feature { margin-top: 64px; }
+  .feature ul { padding-left: 20px; margin: 16px 0 0; }
+  .feature li { margin: 6px 0; }
+  .kicker { font: 700 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--copper); margin-bottom: 10px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; position: relative; padding: 18px 18px 18px 64px; background: var(--card);
+              border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px;
+              border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center;
+              font: 800 17px var(--heading); }
+  .steps b { display: block; font-weight: 700; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 800 22px/1 var(--heading); color: var(--copper); }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 0 16px; color: var(--sage); }
+  .cta { text-align: center; }
+  .cta .lead { margin: 14px auto 26px; }
+  footer { padding: 34px 0 44px; border-top: 1px solid var(--line); font-size: 15px; color: var(--sage); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+
+  @media (min-width: 820px) {
+    .hero { padding: 72px 0 80px; }
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .problems { grid-template-columns: repeat(2, 1fr); }
+    .feature { grid-template-columns: 1fr 1fr; gap: 60px; }
+    .feature.flip .copy { order: 2; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Every "Try it free" button points here: the live app's sign-up page. -->
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#" aria-label="industry86"><span class="i" aria-hidden="true"></span>ndustry86</a>
+    <a class="btn small" href="https://industry86-demo.eb44.app/register">Try it free</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">For bars, breweries and restaurants</span>
+        <h1>86 the binders.</h1>
+        <p class="sub">Checklists, shift notes, and drink specs on every staff phone. You see who did what, and when.</p>
+        <a class="btn" href="https://industry86-demo.eb44.app/register">Try it free</a>
+        <p class="fine">No credit card required. Set up your venue in a few minutes.</p>
+      </div>
+
+      <div class="phone" aria-label="The Today screen: the shift's whiteboard and checklists">
+        <div class="screen">
+          <div class="scr-venue">The Copper Rail</div>
+          <div class="scr-title">Today</div>
+          <div class="c">
+            <div class="c-h">Whiteboard <span class="badge">New</span></div>
+            <div class="c-b">
+              86 the Hazy IPA until Thursday's delivery.<br>Trivia at 7: two extra tables on the patio.
+              <span class="ack">Got it</span>
+            </div>
+          </div>
+          <div class="c">
+            <div class="c-h">Opening · Bar <span class="count">4 of 6</span></div>
+            <div class="c-b">
+              <div class="bar"><span style="width:66%"></span></div>
+              <div class="item"><span class="tick on"></span><div><b>Cut limes and lemons</b><small>Maya · 3:42 PM</small></div></div>
+              <div class="item"><span class="tick on"></span><div><b>Stock the well</b><small>Maya · 3:51 PM</small></div></div>
+              <div class="item"><span class="tick"></span><div><b>Change the CO2 tank</b></div></div>
+            </div>
+          </div>
+          <div class="c">
+            <div class="c-h">Opening · Kitchen <span class="count">2 of 5</span></div>
+            <div class="c-b"><div class="bar"><span style="width:40%"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How most shifts run now</h2>
+      <p class="lead muted">Every venue has some version of this.</p>
+      <div class="problems">
+        <div class="problem"><h3>The binder is out of date.</h3><p class="muted">Specs changed two menus ago. Nobody updated the page, so every bartender makes it a little differently.</p></div>
+        <div class="problem"><h3>The group chat buries everything.</h3><p class="muted">The 86 list from this morning is forty messages up, under someone's dog photo.</p></div>
+        <div class="problem"><h3>The whiteboard only works if you walk past it.</h3><p class="muted">Whoever came in through the back door never saw it.</p></div>
+        <div class="problem"><h3>You can't tell what got done.</h3><p class="muted">The closing checklist says done. Was it? By who? You find out the next morning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="feature">
+        <div class="copy">
+          <div class="kicker">Whiteboard</div>
+          <h2>Updates that don't get buried.</h2>
+          <p class="lead">Post the 86 list, an event, or a menu change once. Staff see it the moment they open the app, and tap "Got it" so you know they read it.</p>
+        </div>
+        <div class="phone" aria-label="The whiteboard with staff acknowledgements">
+          <div class="screen">
+            <div class="scr-venue">The Copper Rail</div>
+            <div class="scr-title">Whiteboard</div>
+            <div class="c">
+              <div class="c-h">Friday <span class="badge">New</span></div>
+              <div class="c-b">
+                <p>86 the Hazy IPA until Thursday's delivery.</p>
+                <p style="margin-top:8px">Trivia at 7. Set two extra tables on the patio before 6:30.</p>
+                <p style="margin-top:8px">New fall cocktail is live: Smoked Pear Mule. Specs are in the book.</p>
+              </div>
+            </div>
+            <div class="c">
+              <div class="c-h">Seen by <span class="count">5 of 7</span></div>
+              <div class="c-b">
+                <div class="item"><span class="tick on"></span><div><b>Maya R.</b><small>3:38 PM</small></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Luis G.</b><small>3:55 PM</small></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Dee W.</b><small>4:02 PM</small></div></div>
+                <div class="item"><span class="tick"></span><div><b>Sam T.</b><small>Not yet</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy">
+          <div class="kicker">Checklists</div>
+          <h2>Know the closing checklist got done.</h2>
+          <p class="lead">Opening, closing, and side work for each department, on each phone. Every item shows who checked it off and when.</p>
+          <ul>
+            <li>Lists for every day or only certain days</li>
+            <li>Separate lists for bar, floor, and kitchen</li>
+            <li>A daily log, so you can spot what keeps getting missed</li>
+          </ul>
+        </div>
+        <div class="phone" aria-label="A closing checklist showing who did each item and when">
+          <div class="screen">
+            <div class="scr-venue">The Copper Rail</div>
+            <div class="scr-title">Checklists</div>
+            <div class="c">
+              <div class="c-h">Closing · Bar <span class="count">5 of 6</span></div>
+              <div class="c-b">
+                <div class="bar"><span style="width:83%"></span></div>
+                <div class="item"><span class="tick on"></span><div><b>Wipe down taps and drip trays</b><small>Luis · 11:48 PM</small></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Restock beer cooler</b><small>Luis · 11:52 PM</small></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Cover fruit and garnishes</b><small>Dee · 11:55 PM</small></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Run the glass washer</b><small>Dee · 12:04 AM</small></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Count the drawer</b><small>Luis · 12:10 AM</small></div></div>
+                <div class="item"><span class="tick"></span><div><b>Take out recycling</b></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="copy">
+          <div class="kicker">Knowledge book</div>
+          <h2>Every spec in one place.</h2>
+          <p class="lead">Cocktails with glassware and garnish, plus your beer and wine lists. Turn seasonal drinks on and off so staff only see what's on the menu tonight.</p>
+          <p class="fine">Food is coming later.</p>
+        </div>
+        <div class="phone" aria-label="A cocktail spec in the knowledge book">
+          <div class="screen">
+            <div class="scr-venue">The Copper Rail</div>
+            <div class="scr-title">Cocktails</div>
+            <div class="c">
+              <div class="c-h">Smoked Pear Mule <span class="badge">Fall</span></div>
+              <div class="c-b spec">
+                <small>Copper mug · Pear slice and mint</small>
+                <div class="item"><span class="tick on"></span><div><b>1.5 oz mezcal</b></div></div>
+                <div class="item"><span class="tick on"></span><div><b>1 oz pear purée</b></div></div>
+                <div class="item"><span class="tick on"></span><div><b>0.5 oz lime juice</b></div></div>
+                <div class="item"><span class="tick on"></span><div><b>Top with ginger beer</b></div></div>
+                <span class="pill">Build in mug</span><span class="pill">Crushed ice</span>
+              </div>
+            </div>
+            <div class="c">
+              <div class="c-h">House Margarita <span class="count">Classic</span></div>
+              <div class="c-b spec"><small>Rocks glass · Salt rim, lime wheel</small></div>
+            </div>
+            <div class="c">
+              <div class="c-h">Espresso Martini <span class="count">Classic</span></div>
+              <div class="c-b spec"><small>Coupe · Three coffee beans</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>On their phone, not your POS</h2>
+      <p class="lead">Checklist and recipe add-ons in a POS mean waiting for the one terminal that's busy mid-rush, then digging through menus. Industry86 lives on each person's own phone and opens straight to today's shift. There's nothing to download from an app store: staff add it to their home screen.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Create your venue.</b><span class="muted">Add your name and hours, and pick which drink books you want.</span></li>
+        <li><b>Add your checklists and drinks.</b><span class="muted">Type in the lists you already use and the specs from your binder.</span></li>
+        <li><b>Invite your staff.</b><span class="muted">They get an email, make an account, and add the app to their phone.</span></li>
+        <li><b>Run the shift.</b><span class="muted">Staff open the app and land on Today: the whiteboard and their checklists.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Who is it for?</summary><p>Independent bars, breweries, taprooms, and restaurants. Owners and managers set it up. Bartenders, servers, barbacks, and kitchen staff use it every shift.</p></details>
+      <details><summary>What does it cost?</summary><p>It's free while we run our first pilots. No credit card to sign up.</p></details>
+      <details><summary>Do my staff need to download an app?</summary><p>No app store. They open a link and add Industry86 to their home screen, and it works like any other app on their phone. iPhone and Android both work.</p></details>
+      <details><summary>Does it work for more than one location?</summary><p>Yes. Each venue has its own checklists, whiteboard, and drinks, and people can belong to more than one.</p></details>
+      <details><summary>Can I split lists by department?</summary><p>Yes. Set up bar, floor, kitchen, or whatever your venue uses, and give each its own checklists.</p></details>
+      <details><summary>Does it do scheduling?</summary><p>No. Keep using your scheduling tool. Industry86 covers what happens during the shift.</p></details>
+      <details><summary>Is there a food menu book?</summary><p>Not yet. Cocktails, beer, and wine are in now. Food is on the list.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Try it on your next shift.</h2>
+      <p class="lead muted">Set up your venue, add one checklist, and invite one person. See if it beats the binder.</p>
+      <a class="btn" href="https://industry86-demo.eb44.app/register">Try it free</a>
+      <p class="fine">No credit card required.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="#" aria-label="industry86" style="font-size:21px"><span class="i" aria-hidden="true"></span>ndustry86</a>
+    <span>Built by industry workers, for industry workers.</span>
+    <span>© 2026 Industry86</span>
+  </div>
+</footer>
+
+</body>
+</html>

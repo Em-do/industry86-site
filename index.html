@@ -45,13 +45,16 @@
   .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
          backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-  .wordmark { display: inline-flex; align-items: flex-end; text-decoration: none; font-family: var(--heading);
-              font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: var(--mark); line-height: 1; }
-  .wordmark .i { position: relative; display: inline-block; width: 7px; height: 15px; margin-right: 2px;
-                 background: var(--mark); border-radius: 2px; }
-  .wordmark .i::before { content: ""; position: absolute; left: 50%; top: -15px; width: 13px; height: 13px;
+  .wordmark { display: inline-block; text-decoration: none; font-family: var(--heading); font-weight: 800;
+              font-size: 26px; letter-spacing: -0.02em; color: var(--mark); line-height: 1; padding-top: .3em; }
+  /* The i is the font's own dotless i, so it sits on the same line as the other letters; the copper check is its dot. */
+  .wordmark .i { position: relative; }
+  .wordmark .i::before { content: ""; position: absolute; left: 50%; bottom: .84em; width: .44em; height: .44em;
                  transform: translateX(-50%); border-radius: 50%; background: var(--copper)
                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.8 10.5l3.2 3.2l6.1-6.3' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  @media (prefers-color-scheme: dark) {
+    .wordmark .i::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.8 10.5l3.2 3.2l6.1-6.3' fill='none' stroke='%230D1814' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
@@ -68,38 +71,95 @@
   .tag { display: inline-block; font: 700 12px var(--body); letter-spacing: .08em; text-transform: uppercase;
          color: var(--on-copper); background: var(--copper); border-radius: 99px; padding: 5px 11px; margin-bottom: 18px; }
 
-  /* Phone mockups (made-up demo data until real screenshots exist) */
-  .phone { width: 290px; max-width: 100%; margin: 0 auto; border-radius: 40px; padding: 10px;
+  /* Phone mockups: the app's real layout (header, cards, bottom nav) in the new brand. Made-up demo data. */
+  .phone { width: 300px; max-width: 100%; margin: 0 auto; border-radius: 42px; padding: 10px;
            background: #0F1D18; box-shadow: 0 24px 50px -24px rgba(0,0,0,.45); }
-  .screen { border-radius: 31px; background: var(--bg); overflow: hidden; padding: 18px 13px 14px; min-height: 500px;
-            font-size: 14px; line-height: 1.4; }
-  .scr-venue { font: 700 11px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--sage); }
-  .scr-title { font: 800 28px/1.1 var(--heading); letter-spacing: -0.02em; margin: 2px 0 12px; }
-  .c { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
-       overflow: hidden; margin-bottom: 10px; }
-  .c-h { background: var(--tint); border-bottom: 1px solid var(--line); padding: 8px 12px; display: flex;
-         justify-content: space-between; align-items: center; font: 800 15px var(--heading); }
-  .c-b { padding: 10px 12px; }
-  .badge { font: 700 10px var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--copper);
-           color: var(--on-copper); padding: 3px 8px; border-radius: 99px; }
-  .count { font: 700 12px var(--body); color: var(--sage); font-variant-numeric: tabular-nums; }
-  .bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; margin: 6px 0 2px; }
+  @media (prefers-color-scheme: dark) { .phone { background: #2A3F35; } }
+  .screen { position: relative; border-radius: 32px; background: var(--bg); overflow: hidden; height: 600px;
+            display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; }
+  .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .a-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 10px;
+            background: var(--card); border-bottom: 1px solid var(--line); }
+  .a-head b { display: block; font-size: 13px; font-weight: 700; }
+  .a-head small { color: var(--sage); font-size: 11px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--on-primary);
+            display: grid; place-items: center; font: 700 11px var(--body); }
+  .a-sub { flex: none; display: flex; align-items: center; gap: 8px; padding: 14px 12px 10px; background: var(--bg);
+           border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+  .a-body { flex: 1; overflow: hidden; padding: 12px 11px; display: flex; flex-direction: column; gap: 10px; }
+  .a-nav { flex: none; display: flex; background: var(--card); border-top: 1px solid var(--line); padding: 0 8px 14px; }
+  .a-nav span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 2px;
+                font-size: 9.5px; font-weight: 500; color: var(--sage); position: relative; }
+  .a-nav .ico { width: 19px; height: 19px; stroke-width: 1.6; }
+  .a-nav .on { color: var(--primary); font-weight: 700; }
+  .a-nav .on .ico { stroke-width: 2.4; }
+  .a-nav .on::after { content: ""; position: absolute; bottom: -5px; left: 32%; right: 32%; height: 3px; border-radius: 3px; background: var(--copper); }
+  .c { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; flex: none; }
+  .c-h { background: var(--tint); border-bottom: 1px solid var(--line); padding: 9px 11px; display: flex; gap: 8px; align-items: center; }
+  .c-h .t { flex: 1; font: 800 14.5px var(--heading); letter-spacing: -0.01em; }
+  .pinbox { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; color: var(--primary);
+            background: color-mix(in srgb, var(--primary) 12%, transparent); }
+  .pinbox .ico { width: 14px; height: 14px; }
+  .c-b { padding: 10px 11px; }
+  .c-b p + p { margin-top: 5px; }
+  .meta { color: var(--sage); font-size: 11px; margin-top: 8px; }
+  .badge { font: 700 9.5px var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--copper);
+           color: var(--on-copper); padding: 3px 7px; border-radius: 99px; }
+  .outline { display: inline-block; margin-top: 9px; padding: 6px 12px; border: 1.5px solid var(--primary); border-radius: 10px;
+             color: var(--primary); font-weight: 700; font-size: 12px; }
+  .grp { display: flex; align-items: center; gap: 10px; padding: 10px 11px; }
+  .grp .g { flex: 1; }
+  .grp .t { font: 800 14px var(--heading); letter-spacing: -0.01em; }
+  .grp .row { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
+  .bar { width: 84px; height: 7px; border-radius: 99px; background: var(--track); overflow: hidden; }
   .bar span { display: block; height: 100%; background: var(--copper); border-radius: 99px; }
-  .item { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-top: 1px solid var(--line); }
-  .item:first-child { border-top: 0; }
-  .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--sage); margin-top: 1px; }
-  .tick.on { border: 0; background: var(--done)
+  .count { font: 700 11px var(--body); color: var(--sage); font-variant-numeric: tabular-nums; }
+  .grp .ico { width: 15px; height: 15px; color: var(--sage); }
+  .c.done { background: color-mix(in srgb, var(--done) 9%, var(--card)); border-color: color-mix(in srgb, var(--done) 35%, var(--line)); }
+  .c.done .bar span { background: var(--done); }
+  .okay { color: var(--done); font-size: 11px; font-weight: 700; margin-left: 4px; }
+  .item { display: flex; gap: 10px; align-items: center; padding: 9px 11px; border-top: 1px solid var(--line); }
+  .item b { display: block; font-weight: 500; }
+  .item.x b { text-decoration: line-through; color: var(--sage); }
+  .item small { color: var(--sage); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tick { flex: none; width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--sage); }
+  .item.x .tick { border: 0; background: var(--done)
              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3l6-6.2' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
   @media (prefers-color-scheme: dark) {
-    .tick.on { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3l6-6.2' fill='none' stroke='%230D1814' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .item.x .tick { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3l6-6.2' fill='none' stroke='%230D1814' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
   }
-  .item b { font-weight: 500; display: block; }
-  .item small { color: var(--sage); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .ack { display: block; text-align: center; margin-top: 10px; padding: 9px; border-radius: 10px;
-         background: var(--primary); color: var(--on-primary); font: 700 13px var(--body); }
-  .spec small { color: var(--sage); font-size: 12px; display: block; margin-bottom: 4px; }
-  .pill { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; font-size: 12px;
-          margin: 4px 4px 0 0; color: var(--sage); }
+  .once { font-size: 9.5px; font-weight: 700; color: var(--copper); border: 1px solid var(--copper); border-radius: 5px; padding: 0 4px; margin-left: 4px; text-decoration: none; display: inline-block; }
+  .seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 3px; flex: none; }
+  .seg span { flex: 1; text-align: center; padding: 6px; border-radius: 9px; font-weight: 700; font-size: 12px; color: var(--sage); }
+  .seg .on { background: var(--primary); color: var(--on-primary); }
+  .cal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font: 800 14px var(--heading); }
+  .cal-h .ico { width: 16px; height: 16px; color: var(--sage); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal .w { font-size: 9.5px; color: var(--sage); font-weight: 500; }
+  .cal .d { aspect-ratio: 1; border-radius: 9px; border: 1px solid var(--line); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-weight: 700; font-size: 11px; line-height: 1; color: var(--sage); }
+  .cal .d i { font-style: normal; font-size: 7.5px; font-weight: 500; margin-top: 2px; opacity: .85; }
+  .cal .ok { background: color-mix(in srgb, var(--done) 12%, var(--card)); border-color: color-mix(in srgb, var(--done) 40%, var(--line)); color: var(--done); }
+  .cal .miss { background: color-mix(in srgb, #C2412D 12%, var(--card)); border-color: color-mix(in srgb, #C2412D 40%, var(--line)); color: #B23A28; }
+  @media (prefers-color-scheme: dark) { .cal .miss { color: #F08A78; } }
+  .cal .now { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary); }
+  .legend { display: flex; justify-content: center; gap: 12px; margin-top: 10px; font-size: 10px; color: var(--sage); }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: var(--dot); vertical-align: 0; }
+  .dtl-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dtl-title h4 { margin: 0; font: 800 22px/1.1 var(--heading); letter-spacing: -0.02em; }
+  .toggle { flex: none; display: flex; align-items: center; gap: 6px; color: var(--sage); font-size: 11px; margin-top: 3px; }
+  .toggle i { width: 30px; height: 18px; border-radius: 99px; background: var(--primary); position: relative; }
+  .toggle i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--on-primary); }
+  .lbl { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); margin-bottom: 7px; }
+  .specs { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: var(--card); flex: none; }
+  .specs .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .specs small { display: block; color: var(--primary); font-size: 10.5px; }
+  .specs b { font-weight: 500; }
+  .stp { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 6px; color: var(--primary); }
+  .stp i { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--tint); border: 1px solid var(--line);
+           display: grid; place-items: center; font: 700 10px var(--body); font-style: normal; color: var(--ink); }
+  .photo { flex: none; border-radius: 14px; overflow: hidden; height: 150px; }
+  .photo svg { display: block; width: 100%; height: 100%; }
 
   /* Sections */
   section { padding: 56px 0; }
@@ -143,10 +203,25 @@
 </head>
 <body>
 
+<!-- Line icons (Lucide, the same set the app uses) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"/><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/></symbol>
+  <symbol id="i-beer" viewBox="0 0 24 24"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></symbol>
+  <symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+</svg>
+
 <!-- Every "Try it free" button points here: the live app's sign-up page. -->
 <header class="top">
   <div class="wrap">
-    <a class="wordmark" href="#" aria-label="industry86"><span class="i" aria-hidden="true"></span>ndustry86</a>
+    <a class="wordmark" href="#" aria-label="industry86"><span class="i" aria-hidden="true">ı</span><span aria-hidden="true">ndustry86</span></a>
     <a class="btn small" href="https://industry86-demo.eb44.app/register">Try it free</a>
   </div>
 </header>
@@ -162,29 +237,30 @@
         <p class="fine">No credit card required. Set up your venue in a few minutes.</p>
       </div>
 
-      <div class="phone" aria-label="The Today screen: the shift's whiteboard and checklists">
+      <div class="phone" role="img" aria-label="The Today screen: the team whiteboard and today's checklists">
         <div class="screen">
-          <div class="scr-venue">The Copper Rail</div>
-          <div class="scr-title">Today</div>
-          <div class="c">
-            <div class="c-h">Whiteboard <span class="badge">New</span></div>
-            <div class="c-b">
-              86 the Hazy IPA until Thursday's delivery.<br>Trivia at 7: two extra tables on the patio.
-              <span class="ack">Got it</span>
+          <div class="a-head"><div><b>The Copper Rail</b><small>Fri, Nov 27</small></div><span class="avatar">MR</span></div>
+          <div class="a-body">
+            <div class="c">
+              <div class="c-h"><span class="pinbox"><svg class="ico"><use href="#i-pin"/></svg></span><span class="t">Team Whiteboard</span><span class="badge">New</span></div>
+              <div class="c-b">
+                <p><b>86'd:</b> Hazy IPA until Thursday's delivery.</p>
+                <p>Trivia at 7. Two extra tables on the patio.</p>
+                <p class="meta">Last updated by Jess M. · Nov 27, 2:58 PM</p>
+                <span class="outline">Acknowledge</span>
+              </div>
             </div>
+            <div class="c"><div class="grp"><div class="g"><span class="t">Opening · Bar</span><div class="row"><span class="bar"><span style="width:66%"></span></span><span class="count">4/6</span></div></div><svg class="ico"><use href="#i-down"/></svg></div></div>
+            <div class="c"><div class="grp"><div class="g"><span class="t">Opening · Floor</span><div class="row"><span class="bar"><span style="width:40%"></span></span><span class="count">2/5</span></div></div><svg class="ico"><use href="#i-down"/></svg></div></div>
+            <div class="c done"><div class="grp"><div class="g"><span class="t">Opening · Kitchen</span><span class="okay">Complete</span><div class="row"><span class="bar"><span style="width:100%"></span></span><span class="count">7/7</span></div></div><svg class="ico"><use href="#i-down"/></svg></div></div>
+            <div class="c"><div class="grp"><div class="g"><span class="t">Closing · Bar</span><div class="row"><span class="bar"><span style="width:0"></span></span><span class="count">0/6</span></div></div><svg class="ico"><use href="#i-down"/></svg></div></div>
           </div>
-          <div class="c">
-            <div class="c-h">Opening · Bar <span class="count">4 of 6</span></div>
-            <div class="c-b">
-              <div class="bar"><span style="width:66%"></span></div>
-              <div class="item"><span class="tick on"></span><div><b>Cut limes and lemons</b><small>Maya · 3:42 PM</small></div></div>
-              <div class="item"><span class="tick on"></span><div><b>Stock the well</b><small>Maya · 3:51 PM</small></div></div>
-              <div class="item"><span class="tick"></span><div><b>Change the CO2 tank</b></div></div>
-            </div>
-          </div>
-          <div class="c">
-            <div class="c-h">Opening · Kitchen <span class="count">2 of 5</span></div>
-            <div class="c-b"><div class="bar"><span style="width:40%"></span></div></div>
+          <div class="a-nav">
+            <span class="on"><svg class="ico"><use href="#i-home"/></svg>Today</span>
+            <span><svg class="ico"><use href="#i-glass"/></svg>Cocktails</span>
+            <span><svg class="ico"><use href="#i-beer"/></svg>Beer</span>
+            <span><svg class="ico"><use href="#i-wine"/></svg>Wine</span>
+            <span><svg class="ico"><use href="#i-list"/></svg>Checklists</span>
           </div>
         </div>
       </div>
@@ -210,28 +286,33 @@
         <div class="copy">
           <div class="kicker">Whiteboard</div>
           <h2>Updates that don't get buried.</h2>
-          <p class="lead">Post the 86 list, an event, or a menu change once. Staff see it the moment they open the app, and tap "Got it" so you know they read it.</p>
+          <p class="lead">Post the 86 list, an event, or a menu change once. It's pinned to the top of Today, so it's the first thing staff see when they open the app, and it stays marked New until they tap Acknowledge.</p>
         </div>
-        <div class="phone" aria-label="The whiteboard with staff acknowledgements">
+        <div class="phone" role="img" aria-label="The team whiteboard at the top of the Today screen">
           <div class="screen">
-            <div class="scr-venue">The Copper Rail</div>
-            <div class="scr-title">Whiteboard</div>
-            <div class="c">
-              <div class="c-h">Friday <span class="badge">New</span></div>
-              <div class="c-b">
-                <p>86 the Hazy IPA until Thursday's delivery.</p>
-                <p style="margin-top:8px">Trivia at 7. Set two extra tables on the patio before 6:30.</p>
-                <p style="margin-top:8px">New fall cocktail is live: Smoked Pear Mule. Specs are in the book.</p>
+            <div class="a-head"><div><b>The Copper Rail</b><small>Fri, Nov 27</small></div><span class="avatar">LG</span></div>
+            <div class="a-body">
+              <div class="c">
+                <div class="c-h"><span class="pinbox"><svg class="ico"><use href="#i-pin"/></svg></span><span class="t">Team Whiteboard</span><span class="badge">New</span></div>
+                <div class="c-b">
+                  <p><b>86'd tonight</b></p>
+                  <p>Hazy IPA until Thursday's delivery. Point people to the Pale Ale.</p>
+                  <p><b>Events</b></p>
+                  <p>Trivia at 7. Set two extra tables on the patio before 6:30.</p>
+                  <p><b>New on the menu</b></p>
+                  <p>Smoked Pear Mule is live. The spec is in Cocktails.</p>
+                  <p class="meta">Last updated by Jess M. · Nov 27, 2:58 PM</p>
+                  <span class="outline">Acknowledge</span>
+                </div>
               </div>
+              <div class="c"><div class="grp"><div class="g"><span class="t">Opening · Bar</span><div class="row"><span class="bar"><span style="width:66%"></span></span><span class="count">4/6</span></div></div><svg class="ico"><use href="#i-down"/></svg></div></div>
             </div>
-            <div class="c">
-              <div class="c-h">Seen by <span class="count">5 of 7</span></div>
-              <div class="c-b">
-                <div class="item"><span class="tick on"></span><div><b>Maya R.</b><small>3:38 PM</small></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Luis G.</b><small>3:55 PM</small></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Dee W.</b><small>4:02 PM</small></div></div>
-                <div class="item"><span class="tick"></span><div><b>Sam T.</b><small>Not yet</small></div></div>
-              </div>
+            <div class="a-nav">
+              <span class="on"><svg class="ico"><use href="#i-home"/></svg>Today</span>
+              <span><svg class="ico"><use href="#i-glass"/></svg>Cocktails</span>
+              <span><svg class="ico"><use href="#i-beer"/></svg>Beer</span>
+              <span><svg class="ico"><use href="#i-wine"/></svg>Wine</span>
+              <span><svg class="ico"><use href="#i-list"/></svg>Checklists</span>
             </div>
           </div>
         </div>
@@ -241,28 +322,34 @@
         <div class="copy">
           <div class="kicker">Checklists</div>
           <h2>Know the closing checklist got done.</h2>
-          <p class="lead">Opening, closing, and side work for each department, on each phone. Every item shows who checked it off and when.</p>
+          <p class="lead">Opening, closing, and side work, on each phone. Staff tap an item when it's done, and it shows who checked it off and when.</p>
           <ul>
             <li>Lists for every day or only certain days</li>
-            <li>Separate lists for bar, floor, and kitchen</li>
-            <li>A daily log, so you can spot what keeps getting missed</li>
+            <li>Show each list only to the departments that need it: bar, floor, kitchen</li>
+            <li>Managers can add a one-time item for tonight only</li>
           </ul>
         </div>
-        <div class="phone" aria-label="A closing checklist showing who did each item and when">
+        <div class="phone" role="img" aria-label="A closing checklist on the Today screen showing who did each item and when">
           <div class="screen">
-            <div class="scr-venue">The Copper Rail</div>
-            <div class="scr-title">Checklists</div>
-            <div class="c">
-              <div class="c-h">Closing · Bar <span class="count">5 of 6</span></div>
-              <div class="c-b">
-                <div class="bar"><span style="width:83%"></span></div>
-                <div class="item"><span class="tick on"></span><div><b>Wipe down taps and drip trays</b><small>Luis · 11:48 PM</small></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Restock beer cooler</b><small>Luis · 11:52 PM</small></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Cover fruit and garnishes</b><small>Dee · 11:55 PM</small></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Run the glass washer</b><small>Dee · 12:04 AM</small></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Count the drawer</b><small>Luis · 12:10 AM</small></div></div>
+            <div class="a-head"><div><b>The Copper Rail</b><small>Fri, Nov 27</small></div><span class="avatar">LG</span></div>
+            <div class="a-body">
+              <div class="c">
+                <div class="grp"><div class="g"><span class="t">Closing · Bar</span><div class="row"><span class="bar"><span style="width:71%"></span></span><span class="count">5/7</span></div></div><svg class="ico"><use href="#i-up"/></svg></div>
+                <div class="item x"><span class="tick"></span><div><b>Wipe down taps and drip trays</b><small>Luis G. · 11:48 PM</small></div></div>
+                <div class="item x"><span class="tick"></span><div><b>Restock beer cooler</b><small>Luis G. · 11:52 PM</small></div></div>
+                <div class="item x"><span class="tick"></span><div><b>Cover fruit and garnishes</b><small>Dee W. · 11:55 PM</small></div></div>
+                <div class="item x"><span class="tick"></span><div><b>Run the glass washer</b><small>Dee W. · 12:04 AM</small></div></div>
+                <div class="item x"><span class="tick"></span><div><b>Count the drawer</b><small>Luis G. · 12:10 AM</small></div></div>
+                <div class="item"><span class="tick"></span><div><b>Deep clean the ice well <span class="once">One-time</span></b></div></div>
                 <div class="item"><span class="tick"></span><div><b>Take out recycling</b></div></div>
               </div>
+            </div>
+            <div class="a-nav">
+              <span class="on"><svg class="ico"><use href="#i-home"/></svg>Today</span>
+              <span><svg class="ico"><use href="#i-glass"/></svg>Cocktails</span>
+              <span><svg class="ico"><use href="#i-beer"/></svg>Beer</span>
+              <span><svg class="ico"><use href="#i-wine"/></svg>Wine</span>
+              <span><svg class="ico"><use href="#i-list"/></svg>Checklists</span>
             </div>
           </div>
         </div>
@@ -270,33 +357,82 @@
 
       <div class="feature">
         <div class="copy">
+          <div class="kicker">Daily log</div>
+          <h2>See which days slipped.</h2>
+          <p class="lead">Every day's checklists are saved. Green days got finished, red days didn't. Tap a day to see each item, who did it, and when, so you can spot what keeps getting missed.</p>
+        </div>
+        <div class="phone" role="img" aria-label="The daily log: a month calendar with finished days in green and missed days in red">
+          <div class="screen">
+            <div class="a-head"><div><b>The Copper Rail</b><small>Fri, Nov 27</small></div><span class="avatar">JM</span></div>
+            <div class="a-body">
+              <div class="seg"><span class="on">Daily Log</span><span>Templates</span></div>
+              <div class="c"><div class="c-b">
+                <div class="cal-h"><svg class="ico"><use href="#i-left"/></svg>November 2026<svg class="ico" style="opacity:.35"><use href="#i-right"/></svg></div>
+                <div class="cal" id="cal"></div>
+                <div class="legend"><span style="--dot:var(--done)">Complete</span><span style="--dot:#C2412D">Incomplete</span><span style="--dot:var(--line)">No log</span></div>
+              </div></div>
+            </div>
+            <div class="a-nav">
+              <span><svg class="ico"><use href="#i-home"/></svg>Today</span>
+              <span><svg class="ico"><use href="#i-glass"/></svg>Cocktails</span>
+              <span><svg class="ico"><use href="#i-beer"/></svg>Beer</span>
+              <span><svg class="ico"><use href="#i-wine"/></svg>Wine</span>
+              <span class="on"><svg class="ico"><use href="#i-list"/></svg>Checklists</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy">
           <div class="kicker">Knowledge book</div>
           <h2>Every spec in one place.</h2>
-          <p class="lead">Cocktails with glassware and garnish, plus your beer and wine lists. Turn seasonal drinks on and off so staff only see what's on the menu tonight.</p>
-          <p class="fine">Food is coming later.</p>
+          <p class="lead">Each cocktail has its glassware, garnish, steps, and a photo. Beer and wine get their own tabs. Turn seasonal drinks off when they leave the menu, so staff only see what you're pouring tonight.</p>
+          <p class="fine">Food menu book: coming soon.</p>
         </div>
-        <div class="phone" aria-label="A cocktail spec in the knowledge book">
+        <div class="phone" role="img" aria-label="A cocktail's detail page with specs, steps and a photo">
           <div class="screen">
-            <div class="scr-venue">The Copper Rail</div>
-            <div class="scr-title">Cocktails</div>
-            <div class="c">
-              <div class="c-h">Smoked Pear Mule <span class="badge">Fall</span></div>
-              <div class="c-b spec">
-                <small>Copper mug · Pear slice and mint</small>
-                <div class="item"><span class="tick on"></span><div><b>1.5 oz mezcal</b></div></div>
-                <div class="item"><span class="tick on"></span><div><b>1 oz pear purée</b></div></div>
-                <div class="item"><span class="tick on"></span><div><b>0.5 oz lime juice</b></div></div>
-                <div class="item"><span class="tick on"></span><div><b>Top with ginger beer</b></div></div>
-                <span class="pill">Build in mug</span><span class="pill">Crushed ice</span>
+            <div class="a-sub"><svg class="ico"><use href="#i-back"/></svg>Cocktail Details</div>
+            <div class="a-body" style="gap:12px">
+              <div class="dtl-title"><h4>Smoked Pear Mule</h4><span class="toggle">Active<i></i></span></div>
+              <div class="specs">
+                <div class="lbl">Specs</div>
+                <div class="two"><div><small>Glassware</small><b>Copper mug</b></div><div><small>Garnish</small><b>Pear slice, mint</b></div></div>
+              </div>
+              <div>
+                <div class="lbl">Steps</div>
+                <div class="stp"><i>1</i>1.5 oz mezcal, 1 oz pear purée, 0.5 oz lime</div>
+                <div class="stp"><i>2</i>Fill the mug with crushed ice</div>
+                <div class="stp"><i>3</i>Top with ginger beer, stir once</div>
+              </div>
+              <div class="photo">
+                <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3F35"/><stop offset="1" stop-color="#13392B"/></linearGradient>
+                    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A3E16"/><stop offset=".35" stop-color="#E8A06A"/><stop offset=".55" stop-color="#C9783A"/><stop offset="1" stop-color="#6B3412"/></linearGradient>
+                  </defs>
+                  <rect width="280" height="150" fill="url(#wall)"/>
+                  <rect y="118" width="280" height="32" fill="#3B2A1E"/>
+                  <rect y="118" width="280" height="3" fill="#5A4230"/>
+                  <ellipse cx="140" cy="128" rx="46" ry="6" fill="#000" opacity=".35"/>
+                  <path d="M178 62 q26 0 26 22 t-26 24" fill="none" stroke="#A85A24" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M98 50 h84 l-6 72 q-1 6 -7 6 h-58 q-6 0 -7 -6 z" fill="url(#mug)"/>
+                  <ellipse cx="140" cy="50" rx="42" ry="7" fill="#E7EFEA"/>
+                  <ellipse cx="140" cy="50" rx="38" ry="5" fill="#F4F1E6"/>
+                  <path d="M120 49 l14 -26 q4 -3 6 2 l-12 26 z" fill="#E9D9A6"/>
+                  <path d="M134 23 q4 -3 6 2" fill="none" stroke="#C9B26E" stroke-width="2"/>
+                  <path d="M150 46 q-4 -14 6 -20 q6 10 -6 20z" fill="#6FCF9B"/>
+                  <path d="M156 47 q6 -12 16 -12 q-2 12 -16 12z" fill="#4FAF7E"/>
+                  <path d="M104 64 v48" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+                </svg>
               </div>
             </div>
-            <div class="c">
-              <div class="c-h">House Margarita <span class="count">Classic</span></div>
-              <div class="c-b spec"><small>Rocks glass · Salt rim, lime wheel</small></div>
-            </div>
-            <div class="c">
-              <div class="c-h">Espresso Martini <span class="count">Classic</span></div>
-              <div class="c-b spec"><small>Coupe · Three coffee beans</small></div>
+            <div class="a-nav">
+              <span><svg class="ico"><use href="#i-home"/></svg>Today</span>
+              <span class="on"><svg class="ico"><use href="#i-glass"/></svg>Cocktails</span>
+              <span><svg class="ico"><use href="#i-beer"/></svg>Beer</span>
+              <span><svg class="ico"><use href="#i-wine"/></svg>Wine</span>
+              <span><svg class="ico"><use href="#i-list"/></svg>Checklists</span>
             </div>
           </div>
         </div>
@@ -307,7 +443,8 @@
   <section class="band">
     <div class="wrap">
       <h2>On their phone, not your POS</h2>
-      <p class="lead">Checklist and recipe add-ons in a POS mean waiting for the one terminal that's busy mid-rush, then digging through menus. Industry86 lives on each person's own phone and opens straight to today's shift. There's nothing to download from an app store: staff add it to their home screen.</p>
+      <p class="lead">Checklist and recipe add-ons in a POS mean waiting for the one terminal that's busy mid-rush, then digging through menus. Industry86 lives on each person's own phone and opens straight to today's shift. Today, Cocktails, Beer, Wine, and Checklists sit along the bottom of the screen, each one tap away.</p>
+      <p class="lead">There's nothing to download from an app store: staff add it to their home screen.</p>
     </div>
   </section>
 
@@ -330,9 +467,9 @@
       <details><summary>What does it cost?</summary><p>It's free while we run our first pilots. No credit card to sign up.</p></details>
       <details><summary>Do my staff need to download an app?</summary><p>No app store. They open a link and add Industry86 to their home screen, and it works like any other app on their phone. iPhone and Android both work.</p></details>
       <details><summary>Does it work for more than one location?</summary><p>Yes. Each venue has its own checklists, whiteboard, and drinks, and people can belong to more than one.</p></details>
-      <details><summary>Can I split lists by department?</summary><p>Yes. Set up bar, floor, kitchen, or whatever your venue uses, and give each its own checklists.</p></details>
+      <details><summary>Can I split lists by department?</summary><p>Yes. Set up bar, floor, kitchen, or whatever your venue uses, and choose which departments see each checklist.</p></details>
       <details><summary>Does it do scheduling?</summary><p>No. Keep using your scheduling tool. Industry86 covers what happens during the shift.</p></details>
-      <details><summary>Is there a food menu book?</summary><p>Not yet. Cocktails, beer, and wine are in now. Food is on the list.</p></details>
+      <details><summary>Is there a food menu book?</summary><p>Coming soon. Cocktails, beer, and wine are in now.</p></details>
     </div>
   </section>
 
@@ -348,11 +485,26 @@
 
 <footer>
   <div class="wrap">
-    <a class="wordmark" href="#" aria-label="industry86" style="font-size:21px"><span class="i" aria-hidden="true"></span>ndustry86</a>
+    <a class="wordmark" href="#" aria-label="industry86" style="font-size:21px"><span class="i" aria-hidden="true">ı</span><span aria-hidden="true">ndustry86</span></a>
     <span>Built by industry workers, for industry workers.</span>
     <span>© 2026 Industry86</span>
   </div>
 </footer>
 
+<script>
+{
+  // Daily log mockup: November 2026 (starts on a Sunday). Made-up results; today is the 27th.
+  const missed = [3, 9, 14, 21], first = 0, today = 27;
+  let html = ['S','M','T','W','T','F','S'].map(d => '<span class="w">' + d + '</span>').join('');
+  for (let i = 0; i < first; i++) html += '<span></span>';
+  for (let n = 1; n <= 30; n++) {
+    let cls = 'd', pct = '';
+    if (n < today) { const miss = missed.includes(n); cls += miss ? ' miss' : ' ok'; pct = miss ? (60 + (n * 7) % 30) + '%' : '100%'; }
+    if (n === today) { cls += ' now'; pct = '62%'; }
+    html += '<span class="' + cls + '">' + n + (pct ? '<i>' + pct + '</i>' : '') + '</span>';
+  }
+  document.getElementById('cal').innerHTML = html;
+}
+</script>
 </body>
 </html>

@@ -148,13 +148,18 @@
   .cal-h .ico { width: 16px; height: 16px; color: var(--sage); }
   .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
   .cal .w { font-size: 9.5px; color: var(--sage); font-weight: 500; }
-  .cal .d { aspect-ratio: 1; border-radius: 9px; border: 1px solid var(--line); display: flex; flex-direction: column;
-            align-items: center; justify-content: center; font-weight: 700; font-size: 11px; line-height: 1; color: var(--sage); }
-  .cal .d i { font-style: normal; font-size: 7.5px; font-weight: 500; margin-top: 2px; opacity: .85; }
-  .cal .ok { background: color-mix(in srgb, var(--done) 12%, var(--card)); border-color: color-mix(in srgb, var(--done) 40%, var(--line)); color: var(--done); }
-  .cal .miss { background: color-mix(in srgb, #C2412D 12%, var(--card)); border-color: color-mix(in srgb, #C2412D 40%, var(--line)); color: #B23A28; }
-  @media (prefers-color-scheme: dark) { .cal .miss { color: #F08A78; } }
-  .cal .now { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary); }
+  .cal .d { position: relative; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 11px; line-height: 1; color: var(--ink); }
+  .cal .d svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .cal .d .trk { stroke: var(--line); }
+  .cal .d .val { stroke: var(--done); }
+  .cal .d b { position: relative; font-weight: 700; }
+  .cal .none { color: color-mix(in srgb, var(--sage) 60%, transparent); }
+  .cal .none::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  .cal .ok { color: var(--done); }
+  .cal .ok::before { content: ""; position: absolute; inset: 15%; border-radius: 50%; background: color-mix(in srgb, var(--done) 12%, var(--card)); }
+  .cal .now { color: var(--on-copper); font-weight: 800; }
+  .cal .now::before { content: ""; position: absolute; inset: 17%; border-radius: 50%; background: var(--copper); }
   .legend { display: flex; justify-content: center; gap: 12px; margin-top: 10px; font-size: 10px; color: var(--sage); }
   .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: var(--dot); vertical-align: 0; }
   .dtl-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -371,9 +376,9 @@
         <div class="copy">
           <div class="kicker">Daily log</div>
           <h2>See which days slipped.</h2>
-          <p class="lead">Every day's checklists are saved. Green days got finished, red days didn't. Tap a day to see each item, who did it, and when, so you can spot what keeps getting missed.</p>
+          <p class="lead">Every day's checklists are saved. Each day's ring fills as tasks get checked off, so a full ring means it all got done. Tap a day to see each item, who did it, and when, so you can spot what keeps getting missed.</p>
         </div>
-        <div class="phone" role="img" aria-label="The daily log: a month calendar with finished days in green and missed days in red">
+        <div class="phone" role="img" aria-label="The daily log: a month calendar where each day is a ring that fills as tasks get done">
           <div class="screen">
             <div class="a-head"><div><b>The Copper Rail</b><small>Fri, Nov 27</small></div><span class="avatar">JM</span></div>
             <div class="a-body">
@@ -381,7 +386,7 @@
               <div class="c"><div class="c-b">
                 <div class="cal-h"><svg class="ico"><use href="#i-left"/></svg>November 2026<svg class="ico" style="opacity:.35"><use href="#i-right"/></svg></div>
                 <div class="cal" id="cal"></div>
-                <div class="legend"><span style="--dot:var(--done)">Complete</span><span style="--dot:#C2412D">Incomplete</span><span style="--dot:var(--line)">No log</span></div>
+                <div class="legend"><span style="--dot:var(--done)">Complete</span><span style="--dot:var(--line)">No log</span></div>
               </div></div>
             </div>
             <div class="a-nav">
@@ -509,11 +514,14 @@
   const missed = [3, 9, 14, 21], first = 0, today = 27;
   let html = ['S','M','T','W','T','F','S'].map(d => '<span class="w">' + d + '</span>').join('');
   for (let i = 0; i < first; i++) html += '<span></span>';
+  // Each day is a ring that fills as tasks get checked off (like the app's Daily Log).
+  const ring = pct => '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="trk" cx="20" cy="20" r="17" fill="none" stroke-width="4"/>' +
+    (pct ? '<circle class="val" cx="20" cy="20" r="17" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' : '') + '</svg>';
   for (let n = 1; n <= 30; n++) {
-    let cls = 'd', pct = '';
-    if (n < today) { const miss = missed.includes(n); cls += miss ? ' miss' : ' ok'; pct = miss ? (60 + (n * 7) % 30) + '%' : '100%'; }
-    if (n === today) { cls += ' now'; pct = '62%'; }
-    html += '<span class="' + cls + '">' + n + (pct ? '<i>' + pct + '</i>' : '') + '</span>';
+    let cls = 'd none', pct = 0;
+    if (n < today) { const miss = missed.includes(n); cls = 'd' + (miss ? '' : ' ok'); pct = miss ? 60 + (n * 7) % 30 : 100; }
+    if (n === today) { cls = 'd now'; pct = 62; }
+    html += '<span class="' + cls + '">' + (cls === 'd none' ? '' : ring(pct)) + '<b>' + n + '</b></span>';
   }
   document.getElementById('cal').innerHTML = html;
 }
